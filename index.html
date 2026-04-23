@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bambu Lab X2D AMS Combo — 3D Printing Business Report</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #30363d;
+    --danger: #f85149;
+    --card-glow: 0 0 20px rgba(0,212,255,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a0a2e 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #e6edf3 30%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .hero-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 22px;
+    min-width: 130px;
+  }
+  .hero-stat .val { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .hero-stat .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px; }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    padding: 0 16px;
+  }
+  .tab-nav::-webkit-scrollbar { height: 3px; }
+  .tab-nav::-webkit-scrollbar-thumb { background: var(--border); }
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 32px 0; max-width: 1100px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-glow);
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(0,212,255,0.3); }
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 20px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+  /* ── SPEC TABLE ── */
+  .spec-table { width: 100%; border-collapse: collapse; }
+  .spec-table tr { border-bottom: 1px solid var(--border); }
+  .spec-table tr:last-child { border-bottom: none; }
+  .spec-table td { padding: 9px 6px; font-size: 14px; }
+  .spec-table td:first-child { color: var(--text-muted); width: 45%; }
+  .spec-table td:last-child { color: var(--text); font-weight: 500; }
+
+  /* ── STAT CARDS ── */
+  .stat-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-card .big { font-size: 28px; font-weight: 800; }
+  .stat-card .label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .stat-card .sub { font-size: 12px; color: var(--accent3); margin-top: 3px; }
+  .green { color: var(--accent3); }
+  .blue { color: var(--accent); }
+  .purple { color: #a78bfa; }
+  .yellow { color: var(--accent4); }
+  .red { color: var(--danger); }
+
+  /* ── PROGRESS BARS ── */
+  .progress-row { margin-bottom: 12px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+  .progress-label span:last-child { color: var(--accent); font-weight: 600; }
+  .progress-bar { background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+  .fill-blue { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+  .fill-green { background: linear-gradient(90deg, #059669, var(--accent3)); }
+  .fill-yellow { background: linear-gradient(90deg, #d97706, var(--accent4)); }
+  .fill-red { background: linear-gradient(90deg, #b91c1c, var(--danger)); }
+  .fill-purple { background: linear-gradient(90deg, #6d28d9, #a78bfa); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 22px; }
+  .tl-dot {
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 8px rgba(0,212,255,0.5);
+  }
+  .tl-item h4 { font-size: 14px; font-weight: 600; color: var(--accent); }
+  .tl-item p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── IDEA CARDS ── */
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .idea-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 24px rgba(124,58,237,0.15);
+  }
+  .idea-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .idea-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .idea-card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+  .idea-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag-green { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+  .tag-blue { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .tag-purple { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+  .tag-yellow { background: rgba(245,158,11,0.15); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* ── FILAMENT TABLE ── */
+  .fil-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .fil-table th { background: var(--surface2); color: var(--text-muted); font-weight: 600; text-align: left; padding: 10px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .fil-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .fil-table tr:last-child td { border-bottom: none; }
+  .fil-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .priority-high { color: var(--accent3); font-weight: 700; font-size: 11px; }
+  .priority-mid { color: var(--accent4); font-weight: 700; font-size: 11px; }
+  .priority-low { color: var(--text-muted); font-size: 11px; }
+
+  /* ── PROFIT SCENARIOS ── */
+  .scenario-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .scenario-card:hover { border-color: var(--accent3); }
+  .scenario-card .tier { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .scenario-card .profit-num { font-size: 32px; font-weight: 800; }
+  .scenario-card .per { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .scenario-card ul { text-align: left; list-style: none; font-size: 12px; color: var(--text-muted); }
+  .scenario-card ul li { padding: 2px 0; }
+  .scenario-card ul li::before { content: '→ '; color: var(--accent); }
+
+  /* ── EQUIPMENT LIST ── */
+  .eq-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .eq-item:last-child { border-bottom: none; }
+  .eq-icon { font-size: 24px; flex-shrink: 0; width: 40px; text-align: center; }
+  .eq-info flex: 1;
+  .eq-name { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .eq-desc { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+  .eq-price { font-size: 14px; font-weight: 700; color: var(--accent4); margin-left: auto; flex-shrink: 0; padding-left: 12px; }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header { margin-bottom: 24px; }
+  .sec-header h2 {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .sec-header p { font-size: 14px; color: var(--text-muted); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .callout.warning {
+    background: rgba(245,158,11,0.06);
+    border-color: rgba(245,158,11,0.2);
+    border-left-color: var(--accent4);
+  }
+  .callout.success {
+    background: rgba(16,185,129,0.06);
+    border-color: rgba(16,185,129,0.2);
+    border-left-color: var(--accent3);
+  }
+  .callout strong { color: var(--accent); }
+  .callout.warning strong { color: var(--accent4); }
+  .callout.success strong { color: var(--accent3); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 32px; }
+    .hero-stats { gap: 8px; }
+    .hero-stat { min-width: 100px; padding: 12px 14px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* Donut chart */
+  .donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .donut-legend { flex: 1; min-width: 160px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+  /* Toggle accordions */
+  .accordion { margin-bottom: 10px; }
+  .acc-header {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .acc-header:hover { border-color: var(--accent); color: var(--accent); }
+  .acc-header.open { border-color: var(--accent); color: var(--accent); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .acc-body {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .acc-body.open { display: block; }
+  .acc-arrow { transition: transform 0.2s; }
+  .acc-header.open .acc-arrow { transform: rotate(180deg); }
+
+  /* SVG donut */
+  svg.donut { width: 160px; height: 160px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📊 Business Intelligence Report · April 2026</div>
+  <h1>Bambu Lab X2D AMS Combo<br>3D Printing Business Playbook</h1>
+  <p class="hero-sub">A comprehensive guide to launching and scaling a profitable 3D printing business with the X2D AMS Combo and Filament Track Switch — including unique market opportunities, cost breakdowns, and profit modeling.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="val">$899</div><div class="lbl">X2D AMS Combo</div></div>
+    <div class="hero-stat"><div class="val">$64.99</div><div class="lbl">Track Switch</div></div>
+    <div class="hero-stat"><div class="val">25</div><div class="lbl">Max Colors</div></div>
+    <div class="hero-stat"><div class="val">18%</div><div class="lbl">Avg Net Margin</div></div>
+    <div class="hero-stat"><div class="val">$37B</div><div class="lbl">Market Size 2026</div></div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="showTab('overview')" role="tab">🖨️ Printer Overview</button>
+  <button class="tab-btn" onclick="showTab('costs')" role="tab">💰 Startup Costs</button>
+  <button class="tab-btn" onclick="showTab('profit')" role="tab">📈 Profit Models</button>
+  <button class="tab-btn" onclick="showTab('ideas')" role="tab">💡 Unique Business Ideas</button>
+  <button class="tab-btn" onclick="showTab('filaments')" role="tab">🧵 Filament Guide</button>
+  <button class="tab-btn" onclick="showTab('equipment')" role="tab">🔧 Equipment Needed</button>
+  <button class="tab-btn" onclick="showTab('roadmap')" role="tab">🗺️ Launch Roadmap</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 1 — PRINTER OVERVIEW
+══════════════════════════════════════════════════════════════════ -->
+<section id="overview" class="section active">
+  <div class="sec-header">
+    <h2>Printer & Accessory Overview</h2>
+    <p>Technical specifications, key features, and what makes the X2D a business-grade platform.</p>
+  </div>
+
+  <div class="callout success">
+    <strong>Why this printer is a business asset:</strong> The X2D's dual-nozzle system eliminates costly purge cycles and enables clean multi-material printing — a direct competitive advantage when selling functional, multi-color, or dissolvable-support products.
+  </div>
+
+  <div class="grid-2">
+    <!-- X2D Card -->
+    <div class="card">
+      <div class="card-title"><span class="icon">🖨️</span>Bambu Lab X2D AMS Combo</div>
+      <table class="spec-table">
+        <tr><td>Retail Price (US)</td><td class="blue">$899.99</td></tr>
+        <tr><td>Build Volume</td><td>256 × 256 × 256 mm (single nozzle)</td></tr>
+        <tr><td>Dual Nozzle Volume</td><td>235.5 × 256 × 256 mm</td></tr>
+        <tr><td>Max Print Speed</td><td>500 mm/s</td></tr>
+        <tr><td>Max Hotend Temp</td><td>300 °C (standard) / 350 °C (engineering)</td></tr>
+        <tr><td>Max Bed Temp</td><td>120 °C</td></tr>
+        <tr><td>Chamber Heating</td><td>Active, up to 65 °C</td></tr>
+        <tr><td>Nozzle Type</td><td>Hardened Steel (both)</td></tr>
+        <tr><td>Extrusion System</td><td>Direct Drive (main) + Bowden (aux)</td></tr>
+        <tr><td>Included AMS</td><td>AMS2 Pro (4-slot filament management)</td></tr>
+        <tr><td>Max Colors w/ 3×AMS</td><td>Up to 25 colors</td></tr>
+        <tr><td>Filtration</td><td>3-stage HEPA (G3 pre-filter + H12 HEPA)</td></tr>
+        <tr><td>Noise Level</td><td>&lt; 50 dB</td></tr>
+        <tr><td>Machine Weight</td><td>16.25 kg</td></tr>
+      </table>
+    </div>
+
+    <!-- AMS2 Pro + Track Switch -->
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🔄</span>AMS2 Pro System</div>
+        <table class="spec-table">
+          <tr><td>Included In Combo</td><td class="green">Yes (1 unit)</td></tr>
+          <tr><td>Additional Unit Cost</td><td>$379/unit</td></tr>
+          <tr><td>Slots Per Unit</td><td>4 filament spools</td></tr>
+          <tr><td>Max Units (X2D)</td><td>3 AMS2 Pro = 12 color slots</td></tr>
+          <tr><td>Active Drying</td><td>Up to 65 °C (dual modules)</td></tr>
+          <tr><td>Spool Detection</td><td>RFID auto-sync (Bambu filaments)</td></tr>
+          <tr><td>Drive Motor</td><td>Brushless servo</td></tr>
+          <tr><td>Standby Power</td><td>1 W</td></tr>
+          <tr><td>Active Power</td><td>12 W (80 W drying)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">⚡</span>Filament Track Switch</div>
+        <table class="spec-table">
+          <tr><td>Price</td><td class="blue">$64.99</td></tr>
+          <tr><td>Inlets / Outlets</td><td>2 inlets, 2 outlets</td></tr>
+          <tr><td>Function</td><td>Dynamic AMS-to-nozzle routing</td></tr>
+          <tr><td>Key Benefit</td><td>Eliminates manual filament re-grouping</td></tr>
+          <tr><td>Mapping Mode</td><td>Layer-by-layer nozzle reassignment</td></tr>
+          <tr><td>Compatible With</td><td>X2D, H2D, H2C</td></tr>
+          <tr><td>Package Weight</td><td>60 g</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature strength bars -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⭐</span>Business-Relevant Feature Ratings</div>
+    <div class="progress-row"><div class="progress-label"><span>Multi-Material / Multi-Color Capability</span><span>97%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:97%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Engineering Material Support (CF, PA, PC)</span><span>92%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:92%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Print Speed (vs. competitors)</span><span>88%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:88%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Support Interface Quality (dissolvable/clean)</span><span>95%</span></div><div class="progress-bar"><div class="progress-fill fill-purple" style="width:95%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Reliability / Ease of Use</span><span>90%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:90%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Value for Money (vs. H2D at $3,299)</span><span>96%</span></div><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:96%"></div></div></div>
+  </div>
+
+  <!-- Accordion: Why dual nozzle matters for business -->
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">Why Does Dual Nozzle Matter for Business? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body">
+      With a single-nozzle printer, every color change requires the printer to purge — wasting filament, time, and increasing costs. The X2D's dual-nozzle system physically switches between the main extruder and the auxiliary extruder almost instantly. For business use, this means: (1) <strong style="color:#00d4ff">less filament waste per print</strong> — critical when using expensive engineering materials; (2) <strong style="color:#00d4ff">cleaner support interfaces</strong> — prints with PVA dissolvable supports have near-zero post-processing labor, which cuts hourly costs; (3) <strong style="color:#00d4ff">faster multi-color jobs</strong> — reducing machine time means more prints per day and higher throughput revenue.
+    </div>
+  </div>
+  <div class="accordion">
+    <div class="acc-header" onclick="toggleAcc(this)">What Does the Filament Track Switch Actually Unlock? <span class="acc-arrow">▼</span></div>
+    <div class="acc-body">
+      Without the Track Switch, each AMS unit is "locked" to a specific nozzle. With it, you can route any AMS spool to either nozzle dynamically — layer by layer. For a business, this means a single AMS with 4 color slots can serve both nozzles in any combination per layer. This unlocks prints that mix model material and support material from the same AMS bank, or prints where color assignments shift nozzle-to-nozzle throughout the build, minimizing total print time and filament waste even on complex multi-material jobs.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 2 — STARTUP COSTS
+══════════════════════════════════════════════════════════════════ -->
+<section id="costs" class="section">
+  <div class="sec-header">
+    <h2>Startup Cost Breakdown</h2>
+    <p>Realistic budgets for launching a home-based or small studio 3D printing business with the X2D platform.</p>
+  </div>
+
+  <div class="callout">
+    <strong>Randy's advantage:</strong> Operating from Peyton, CO as a home-based business eliminates the largest commercial expense — rent and buildout — which can exceed $50,000 for a dedicated studio. Your existing Apple/tech infrastructure also reduces software startup costs.
+  </div>
+
+  <!-- Three budget tiers -->
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title"><span class="icon">🌱</span><span class="green">Lean Launch</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">1 printer, home-based, Etsy/online focus</p>
+      <table class="spec-table">
+        <tr><td>X2D AMS Combo</td><td class="green">$899</td></tr>
+        <tr><td>Filament Track Switch</td><td>$65</td></tr>
+        <tr><td>Starter Filament (8 spools)</td><td>$160</td></tr>
+        <tr><td>Post-Processing Tools</td><td>$80</td></tr>
+        <tr><td>Bambu Studio (free)</td><td>$0</td></tr>
+        <tr><td>Business Registration</td><td>$50</td></tr>
+        <tr><td>Etsy Shop Setup</td><td>$20</td></tr>
+        <tr><td>Packaging Supplies</td><td>$75</td></tr>
+        <tr><td style="font-weight:700;color:var(--text)">Total</td><td style="font-weight:800;" class="green">~$1,350</td></tr>
+      </table>
+    </div>
+    <div class="card" style="border-color:rgba(0,212,255,0.4)">
+      <div class="card-title"><span class="icon">🚀</span><span class="blue">Growth Setup</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">1–2 printers, broader materials, Shopify store</p>
+      <table class="spec-table">
+        <tr><td>X2D AMS Combo</td><td>$899</td></tr>
+        <tr><td>Filament Track Switch</td><td>$65</td></tr>
+        <tr><td>2nd AMS2 Pro</td><td>$379</td></tr>
+        <tr><td>Filament Starter Library (20 spools)</td><td>$420</td></tr>
+        <tr><td>Resin Printer (SLA, detail work)</td><td>$400</td></tr>
+        <tr><td>Wash & Cure Station</td><td>$150</td></tr>
+        <tr><td>Post-Processing / Finishing Tools</td><td>$200</td></tr>
+        <tr><td>3D Scanner (for custom parts)</td><td>$450</td></tr>
+        <tr><td>Shopify + Domain (1 yr)</td><td>$430</td></tr>
+        <tr><td>Business Registration + LLC</td><td>$250</td></tr>
+        <tr><td>Marketing Budget (6 mo)</td><td>$600</td></tr>
+        <tr><td style="font-weight:700;color:var(--text)">Total</td><td style="font-weight:800;" class="blue">~$4,243</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">🏭</span><span class="purple">Power Studio</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">2–3 printers, engineering niche, B2B clients</p>
+      <table class="spec-table">
+        <tr><td>2× X2D AMS Combo</td><td>$1,798</td></tr>
+        <tr><td>Filament Track Switch ×2</td><td>$130</td></tr>
+        <tr><td>2× Additional AMS2 Pro</td><td>$758</td></tr>
+        <tr><td>Engineering Filament Library</td><td>$900</td></tr>
+        <tr><td>Resin + SLA Printer (pro)</td><td>$900</td></tr>
+        <tr><td>Tumbler / Vapor Smoother</td><td>$350</td></tr>
+        <tr><td>3D Scanner (professional)</td><td>$1,200</td></tr>
+        <tr><td>Dedicated Ventilation</td><td>$400</td></tr>
+        <tr><td>CAD Software (Fusion 360 1yr)</td><td>$545</td></tr>
+        <tr><td>E-commerce + CRM Tools</td><td>$800</td></tr>
+        <tr><td>LLC + Insurance + Accounting</td><td>$1,200</td></tr>
+        <tr><td>Marketing + Photography</td><td>$1,500</td></tr>
+        <tr><td style="font-weight:700;color:var(--text)">Total</td><td style="font-weight:800;" class="purple">~$10,481</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ongoing monthly costs -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📆</span>Monthly Operating Costs (Single Printer, Active Use)</div>
+    <div class="grid-3">
+      <div>
+        <div class="progress-row"><div class="progress-label"><span>Filament Replenishment</span><span>$120–$300</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:75%"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><span>Electricity (X2D, ~8h/day)</span><span>$10–$22</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:20%"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><span>Platform Fees (Etsy/Shopify)</span><span>$25–$80</span></div><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:35%"></div></div></div>
+      </div>
+      <div>
+        <div class="progress-row"><div class="progress-label"><span>Packaging & Shipping Supplies</span><span>$40–$80</span></div><div class="progress-bar"><div class="progress-fill fill-purple" style="width:30%"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><span>Maintenance / Nozzle Replacement</span><span>$15–$40</span></div><div class="progress-bar"><div class="progress-fill fill-red" style="width:20%"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><span>Software Subscriptions</span><span>$20–$60</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:18%"></div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--surface2);border-radius:10px;padding:18px;text-align:center;">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;">Est. Monthly Overhead</div>
+        <div style="font-size:30px;font-weight:800;color:var(--accent4)">$230–$582</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">home-based, no rent</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <strong>Filament price alert (April 2026):</strong> PLA prices surged ~59% in early 2026 due to supply disruptions — basic PLA now runs $25–$28/kg vs. $18 in early 2025. Budget filament costs conservatively and explore bulk purchasing or the Bambu Lab 35% bulk discount (10+ rolls) to stabilize your COGS.
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 3 — PROFIT MODELS
+══════════════════════════════════════════════════════════════════ -->
+<section id="profit" class="section">
+  <div class="sec-header">
+    <h2>Profit Potential & Revenue Models</h2>
+    <p>Revenue scenarios, margin analysis, and real-world benchmarks from operating 3D print businesses.</p>
+  </div>
+
+  <div class="callout success">
+    <strong>Real-world benchmark:</strong> A 34-printer print farm earned $439,000 in 2025 revenue with $80,500 in net profit — an 18% net margin, outperforming the average e-commerce business at 10–15%.
+  </div>
+
+  <!-- Margin overview -->
+  <div class="card">
+    <div class="card-title"><span class="icon">📊</span>Gross Margin by Product Category</div>
+    <div class="progress-row"><div class="progress-label"><span>Custom Multi-Color Figurines / Collectibles</span><span>60–80%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:80%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Functional Engineering Parts (CF/PA/PC)</span><span>50–70%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:70%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Dissolvable-Support Premium Models</span><span>55–75%</span></div><div class="progress-bar"><div class="progress-fill fill-purple" style="width:75%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Replacement Parts / Functional Prints</span><span>40–65%</span></div><div class="progress-bar"><div class="progress-fill fill-yellow" style="width:65%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Prototypes (B2B)</span><span>45–65%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:60%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>Commodity PLA Prints (high competition)</span><span>15–30%</span></div><div class="progress-bar"><div class="progress-fill fill-red" style="width:25%"></div></div></div>
+  </div>
+
+  <!-- Profit scenarios -->
+  <h3 style="font-size:16px;font-weight:700;color:var(--text-muted);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Monthly Profit Scenarios (1 Printer)</h3>
+  <div class="grid-3">
+    <div class="scenario-card">
+      <div class="tier" style="color:#8b949e">Side Hustle</div>
+      <div class="profit-num green">$300–$800</div>
+      <div class="per">per month net</div>
+      <ul>
+        <li>10–20 prints/week on Etsy</li>
+        <li>Avg sale price $25–$50</li>
+        <li>2–4 hrs active work/day</li>
+        <li>Break-even in ~3–4 months</li>
+        <li>Focus: decor, toys, gifts</li>
+      </ul>
+    </div>
+    <div class="scenario-card" style="border-color:rgba(0,212,255,0.4)">
+      <div class="tier" style="color:#00d4ff">Full-Time Business</div>
+      <div class="profit-num blue">$2,500–$5,000</div>
+      <div class="per">per month net</div>
+      <ul>
+        <li>Printer running 16–20 hrs/day</li>
+        <li>Mixed: Etsy + direct B2B</li>
+        <li>Avg order value $45–$150</li>
+        <li>Break-even in 2–3 months</li>
+        <li>Focus: custom, engineering</li>
+      </ul>
+    </div>
+    <div class="scenario-card">
+      <div class="tier" style="color:#a78bfa">Mini Farm (3 Printers)</div>
+      <div class="profit-num purple">$6,000–$12,000</div>
+      <div class="per">per month net</div>
+      <ul>
+        <li>3× X2D running continuously</li>
+        <li>Specialized niche (B2B focus)</li>
+        <li>Recurring client contracts</li>
+        <li>Break-even in 4–6 months</li>
+        <li>Focus: prototypes, medical, parts</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Per-print cost calculator example -->
+  <div class="card" style="margin-top:20px">
+    <div class="card-title"><span class="icon">🧮</span>Per-Print Cost Anatomy (Example: Multi-Color Articulated Dragon)</div>
+    <div class="grid-2">
+      <table class="spec-table">
+        <tr><td>Filament (PLA, ~50g)</td><td>$1.40</td></tr>
+        <tr><td>Electricity (~4 hrs × $0.02/hr)</td><td>$0.08</td></tr>
+        <tr><td>Printer depreciation (~$0.50/hr)</td><td>$2.00</td></tr>
+        <tr><td>Labor — setup + post-processing (30 min)</td><td>$5.00</td></tr>
+        <tr><td>Packaging</td><td>$1.50</td></tr>
+        <tr><td>Etsy fees (~10–13%)</td><td>$3.90</td></tr>
+        <tr><td style="font-weight:700;color:var(--text)">Total Cost</td><td style="font-weight:800;color:var(--danger)">~$13.88</td></tr>
+      </table>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:14px;padding:8px;">
+        <div class="stat-card">
+          <div class="big yellow">$30</div>
+          <div class="label">Sell Price (54% margin)</div>
+        </div>
+        <div class="stat-card">
+          <div class="big green">$40</div>
+          <div class="label">Sell Price (65% margin)</div>
+        </div>
+        <div class="stat-card">
+          <div class="big blue">$75+</div>
+          <div class="label">Premium/Limited Edition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI Timeline -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⏱️</span>Return on Investment Timeline</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><h4>Month 1–2: Setup & First Sales</h4><p>Machine paid for, listings live, learning curve for slicing and material profiles. Revenue: $200–$600</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><h4>Month 3–4: Break-Even Zone</h4><p>Lean Launch ($1,350 total cost) fully recovered. Listings gaining Etsy SEO traction. Revenue: $600–$1,500/mo</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><h4>Month 5–8: Scaling Phase</h4><p>Repeat customers, optimized print queues, adding B2B or custom commissions. Revenue: $1,500–$3,000/mo</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><h4>Month 9–12: Profit Mode</h4><p>Machine costs fully absorbed, net margin 30–50% on specialized products. Consider 2nd printer or AMS expansion. Revenue: $2,500–$5,000/mo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 4 — UNIQUE BUSINESS IDEAS
+══════════════════════════════════════════════════════════════════ -->
+<section id="ideas" class="section">
+  <div class="sec-header">
+    <h2>Unique Business Ideas</h2>
+    <p>Overlooked niches and novel concepts that leverage the X2D's dual-nozzle, multi-material, and multi-color capabilities.</p>
+  </div>
+
+  <div class="callout">
+    <strong>The X2D edge:</strong> Most 3D printing competitors use single-nozzle machines. Your dual-nozzle system + Filament Track Switch unlocks product categories they simply cannot produce efficiently — use this as your unique selling proposition.
+  </div>
+
+  <div class="grid-2" style="gap:16px">
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 01 — Hyper-Local</div>
+      <h3>🔩 Discontinued Part Resurrection Service</h3>
+      <p>Partner with appliance repair shops, RV dealers, and vintage car restorers in the Colorado Springs/Peyton area. 3D-scan broken or discontinued plastic parts and produce next-day replacements in PETG or PET-CF. Charge $35–$150/part vs. $200+ for OEM back-orders. Most competitors don't offer this as a local walk-in service.</p>
+      <div class="idea-tags"><span class="tag tag-green">Local B2B</span><span class="tag tag-blue">Recurring Revenue</span><span class="tag tag-yellow">Low Competition</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 02 — Colorado-Specific</div>
+      <h3>🏔️ Adventure & Outdoor Gear Customization</h3>
+      <p>Colorado's outdoor recreation community is massive — hikers, climbers, mountain bikers, skiers. Print custom gear: ASA/PETG kayak paddle clips, TPU boot buckle inserts, ski helmet GoPro mounts with custom branding, tactical molle clips in PA-CF. Use dual-nozzle to combine rigid bodies with TPU flex zones in a single print run — competitors cannot match this with a single nozzle.</p>
+      <div class="idea-tags"><span class="tag tag-green">High Margin</span><span class="tag tag-purple">X2D-Exclusive</span><span class="tag tag-blue">Colorado Niche</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 03 — Almost Nobody Does This</div>
+      <h3>🦷 Local Dental/Ortho Model Printing Service</h3>
+      <p>Dentists and orthodontists need clear aligner molds, retainer models, and surgical guides — traditionally outsourced at high cost with 1–2 week turnaround. Offer 24–48 hr local turnaround at $25–$75/model using resin or high-precision PLA. The Colorado dental market is underserved for this; a single account with a local orthodontist can generate $1,000–$3,000/month recurring revenue.</p>
+      <div class="idea-tags"><span class="tag tag-green">$$$</span><span class="tag tag-blue">Recurring B2B</span><span class="tag tag-yellow">Medical-Adjacent</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 04 — Passive Income</div>
+      <h3>🪄 Digital-Physical Product Bundles</h3>
+      <p>Sell STL files on MakerWorld, Cults3D, or Printables combined with a "printed & shipped" option. For every design you sell digitally ($5–$15), you also fulfill printed versions on demand ($25–$60). Your Home Assistant and coding skills give you an edge to automate order routing and print queue management — creating a near-passive print-on-demand pipeline most Etsy sellers lack.</p>
+      <div class="idea-tags"><span class="tag tag-purple">Passive Income</span><span class="tag tag-blue">Tech Leverage</span><span class="tag tag-green">Scalable</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 05 — Untapped Niche</div>
+      <h3>🎖️ Military & Veteran Community Products</h3>
+      <p>Personalized military unit plaques, challenge coin displays, rank insignia shadowbox accessories, and custom tactical accessories. Your military affiliation gives you authentic community access. The X2D can produce multi-color prints with embedded text and insignia in a single run — something most print shops cannot match. Target Facebook groups and military bases (Ft. Carson, NORAD/Peterson AFB are ~35 miles away).</p>
+      <div class="idea-tags"><span class="tag tag-green">Personal Connection</span><span class="tag tag-blue">Premium Pricing</span><span class="tag tag-yellow">Local + Online</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 06 — High Margin</div>
+      <h3>🏠 Smart Home & IoT Enclosure Printing</h3>
+      <p>Home automation is booming — but Home Assistant, Zigbee, Z-Wave, and ESP32 projects constantly need custom enclosures. Print custom cases for Raspberry Pi, SONOFF modules, custom wall plates, and HA hardware in dual-material (rigid ABS shell + TPU gasket seals in one print). Your deep Home Assistant experience is a credibility asset; sell on Etsy and Home Assistant forums. ABS/ASA cases sell for $20–$80 each.</p>
+      <div class="idea-tags"><span class="tag tag-purple">Domain Expertise</span><span class="tag tag-blue">Niche Community</span><span class="tag tag-green">Recurring Demand</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 07 — Novel Model</div>
+      <h3>📦 Local 3D Print Subscription Box</h3>
+      <p>Monthly subscription delivering 3–5 printed items with a local Colorado theme — wildlife figurines, trail markers, local brewery merch, seasonal decor. Pair with STL access for subscribers who own their own printers. The X2D's 25-color capability means each box can feature items that flat-out cannot be produced by home printers. Target $35–$65/month subscriptions. Subscription model = predictable MRR.</p>
+      <div class="idea-tags"><span class="tag tag-green">Recurring Revenue</span><span class="tag tag-yellow">Local Brand</span><span class="tag tag-blue">MRR Model</span></div>
+    </div>
+
+    <div class="idea-card">
+      <div class="idea-num">Idea 08 — B2B Opportunity</div>
+      <h3>🏗️ Architectural Model & Prototype Service</h3>
+      <p>Colorado is booming in real estate and construction. Architects and real estate developers need physical models for client presentations. A 256×256×256mm build volume in multi-color PLA can produce stunning architectural models at a fraction of what studios charge. Charge $150–$600/model with 24–72 hr turnaround. One contract with a local architecture firm can be worth $3,000–$8,000/year.</p>
+      <div class="idea-tags"><span class="tag tag-green">High Ticket</span><span class="tag tag-purple">X2D Multi-Color</span><span class="tag tag-blue">Colorado Market</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 5 — FILAMENTS
+══════════════════════════════════════════════════════════════════ -->
+<section id="filaments" class="section">
+  <div class="sec-header">
+    <h2>Filament Purchasing Guide</h2>
+    <p>What to stock, what to prioritize for profit, and where to source it for the X2D's hardened steel nozzles.</p>
+  </div>
+
+  <div class="callout warning">
+    <strong>Hardened steel nozzle advantage:</strong> The X2D ships with hardened steel nozzles on both extruders. This means you can run abrasive materials (CF, GF blends, glow-in-dark) without upgrading — a capability that unlocks premium-priced functional products most printers can't produce.
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🧵</span>Recommended Filament Library</div>
+    <div style="overflow-x:auto">
+    <table class="fil-table">
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>Cost/kg (2026)</th>
+          <th>Best For</th>
+          <th>Business Margin</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>PLA Basic</strong></td><td>$11–$25 (budget)<br>$22.99 (Bambu)</td><td>Decor, figurines, display models, color prints, subscriptions</td><td>60–80% on custom designs</td><td><span class="priority-high">▲ MUST HAVE</span></td></tr>
+        <tr><td><strong>PLA Matte</strong></td><td>$15–$25</td><td>Miniatures, premium-finish gifts, matte-look jewelry</td><td>65–80%</td><td><span class="priority-high">▲ MUST HAVE</span></td></tr>
+        <tr><td><strong>PLA Silk / Silk+</strong></td><td>$18–$30</td><td>Jewelry, vases, premium gifts — silky metallic sheen</td><td>70–85% on value-priced items</td><td><span class="priority-high">▲ MUST HAVE</span></td></tr>
+        <tr><td><strong>PETG HF</strong></td><td>$12–$25</td><td>Outdoor parts, enclosures, replacement parts, functional prints</td><td>50–65%</td><td><span class="priority-high">▲ MUST HAVE</span></td></tr>
+        <tr><td><strong>TPU (95A)</strong></td><td>$18–$42</td><td>Phone cases, grips, gaskets, drone bumpers, boot inserts</td><td>60–75%</td><td><span class="priority-high">▲ MUST HAVE</span></td></tr>
+        <tr><td><strong>ABS</strong></td><td>$12–$30</td><td>Enclosures, heat-resistant parts, automotive clips</td><td>45–60%</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>ASA</strong></td><td>$16–$40</td><td>Outdoor / UV-resistant products, signage, Colorado weather items</td><td>50–65%</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>PLA-CF</strong></td><td>$35–$60</td><td>Lightweight stiff parts, drone frames, premium functional parts</td><td>65–80%</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>PETG-CF</strong></td><td>$35–$65</td><td>Engineering parts needing PETG flexibility + CF stiffness</td><td>60–75%</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>PA6-CF (Nylon-CF)</strong></td><td>$50–$80</td><td>High-stress mechanical parts, industrial / B2B prototypes</td><td>70–85% (value-based pricing)</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>PVA (Dissolvable)</strong></td><td>$40–$70</td><td>Support material for X2D's aux nozzle — complex overhangs</td><td>Not sold — reduces labor cost</td><td><span class="priority-high">▲ MUST HAVE (aux nozzle)</span></td></tr>
+        <tr><td><strong>BVOH</strong></td><td>$50–$80</td><td>Premium dissolvable support — faster dissolve than PVA</td><td>Not sold — quality differentiator</td><td><span class="priority-mid">◆ RECOMMENDED (aux nozzle)</span></td></tr>
+        <tr><td><strong>Glow-in-Dark PLA</strong></td><td>$20–$35</td><td>Night lights, kids' toys, novelty items — very popular on Etsy</td><td>70–85%</td><td><span class="priority-mid">◆ RECOMMENDED</span></td></tr>
+        <tr><td><strong>Polycarbonate (PC)</strong></td><td>$35–$60</td><td>High-impact engineering parts, transparent/clear prints</td><td>65–80% (niche B2B)</td><td><span class="priority-low">▷ SPECIALTY</span></td></tr>
+        <tr><td><strong>PP (Polypropylene)</strong></td><td>$30–$55</td><td>Food-safe-adjacent containers, living hinges, chemical resistance</td><td>55–70%</td><td><span class="priority-low">▷ SPECIALTY</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Sourcing tips -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="icon">🛒</span>Best Sourcing Strategy</div>
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">Budget Brand (Day-to-Day Bulk) <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">Sunlu, JAYO, Elegoo, Kingroon: $10–$13/kg for PLA. Buy in packs of 10 from Amazon for ~$99–$110. Reliable for standard colors, less consistent for engineering grades.</div>
+      </div>
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">Mid-Tier (Premium Consumer) <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">Polymaker, eSUN, Overture: $15–$22/kg. Better color consistency, wider material range. Great for Silk, PETG, ASA. Available on Amazon Prime with fast restock.</div>
+      </div>
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">Engineering Grade (B2B Work) <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">Bambu Lab (RFID auto-sync), MatterHackers NylonX, Colorfabb XT-CF20, 3DXTech CarbonX. $35–$80/kg. Use for CF/PA/PC jobs — charge a materials premium (3–5× material cost) to clients.</div>
+      </div>
+      <div class="accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">Bambu Bulk Sale (Best Value) <span class="acc-arrow">▼</span></div>
+        <div class="acc-body">Bambu Lab offers 35% off when buying 10+ rolls — PLA Basic drops to $12.99/roll with RFID integration and RFID auto-profile switching. Best for multi-color jobs requiring reliable performance.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">🎯</span>Starter Library Recommendation</div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">For a lean launch focused on Etsy + local sales:</p>
+      <table class="spec-table">
+        <tr><td>PLA Basic (3 colors: white, black, red)</td><td>3 × $23 = $69</td></tr>
+        <tr><td>PLA Silk+ (gold, silver)</td><td>2 × $26 = $52</td></tr>
+        <tr><td>PLA Matte (1 earthy color)</td><td>1 × $24 = $24</td></tr>
+        <tr><td>PETG HF (natural/clear)</td><td>1 × $23 = $23</td></tr>
+        <tr><td>TPU 95A (black)</td><td>1 × $30 = $30</td></tr>
+        <tr><td>PVA (dissolvable supports)</td><td>1 × $55 = $55</td></tr>
+        <tr><td>Glow-in-Dark PLA</td><td>1 × $28 = $28</td></tr>
+        <tr><td style="font-weight:700;color:var(--text)">Starter Total</td><td style="font-weight:800;color:var(--accent4)">~$281</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 6 — EQUIPMENT
+══════════════════════════════════════════════════════════════════ -->
+<section id="equipment" class="section">
+  <div class="sec-header">
+    <h2>Additional Equipment Needed</h2>
+    <p>Everything beyond the printer to run a professional, efficient 3D printing business.</p>
+  </div>
+
+  <div class="grid-2">
+    <!-- Essential -->
+    <div class="card">
+      <div class="card-title"><span class="icon">✅</span>Essential (Day One)</div>
+      <div class="eq-item">
+        <div class="eq-icon">💨</div>
+        <div class="eq-info">
+          <div class="eq-name">HEPA Air Purifier / Ventilation Fan</div>
+          <div class="eq-desc">ABS, ASA, and PC printing emit VOCs. The X2D has built-in HEPA, but supplemental room ventilation protects your workspace — critical for home operation.</div>
+        </div>
+        <div class="eq-price">$80–$200</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🔌</div>
+        <div class="eq-info">
+          <div class="eq-name">Surge Protector / UPS Battery Backup</div>
+          <div class="eq-desc">Colorado storms cause outages. A UPS prevents mid-print failures that waste hours of time and material. The X2D has resume-after-power-loss, but a UPS is safer.</div>
+        </div>
+        <div class="eq-price">$60–$180</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🪚</div>
+        <div class="eq-info">
+          <div class="eq-name">Post-Processing Hand Tools</div>
+          <div class="eq-desc">Flush cutters, deburring tools, needle files, sandpaper (100–2000 grit), hobby knife set, tweezers. Essential for clean print removal and finishing.</div>
+        </div>
+        <div class="eq-price">$40–$80</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">📦</div>
+        <div class="eq-info">
+          <div class="eq-name">Airtight Filament Dry Box Storage</div>
+          <div class="eq-desc">Colorado's dry climate helps, but engineering filaments (PA, PVA, PC) are still moisture-sensitive. Sealed boxes with silica gel desiccant prevent print failures.</div>
+        </div>
+        <div class="eq-price">$15–$40/box</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🔬</div>
+        <div class="eq-info">
+          <div class="eq-name">Digital Calipers</div>
+          <div class="eq-desc">For reverse-engineering parts, verifying dimensional accuracy on functional prints, and QA before shipping. Essential for any B2B or engineering work.</div>
+        </div>
+        <div class="eq-price">$15–$40</div>
+      </div>
+    </div>
+
+    <!-- Recommended -->
+    <div class="card">
+      <div class="card-title"><span class="icon">⭐</span>Recommended (First 3 Months)</div>
+      <div class="eq-item">
+        <div class="eq-icon">🎨</div>
+        <div class="eq-info">
+          <div class="eq-name">Resin / SLA Printer (Elegoo Saturn or Mars)</div>
+          <div class="eq-desc">For high-resolution miniatures, jewelry, and dental models the X2D's FDM can't match in surface detail. Elegoo Saturn 4 Ultra retails ~$400. Expands your product range dramatically.</div>
+        </div>
+        <div class="eq-price">$300–$600</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🧪</div>
+        <div class="eq-info">
+          <div class="eq-name">UV Wash & Cure Station (for resin)</div>
+          <div class="eq-desc">Required if you add a resin printer. Elegoo Mercury Plus V3 handles both wash and cure. Non-negotiable for safe resin finishing.</div>
+        </div>
+        <div class="eq-price">$80–$150</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">📸</div>
+        <div class="eq-info">
+          <div class="eq-name">Product Photography Lightbox + Tripod</div>
+          <div class="eq-desc">Quality photos are the #1 driver of Etsy sales conversions. A $40–$80 lightbox with LED panels transforms how your prints look to buyers.</div>
+        </div>
+        <div class="eq-price">$40–$100</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">🌐</div>
+        <div class="eq-info">
+          <div class="eq-name">3D Scanner (Revopoint RANGE or Creality Raptor)</div>
+          <div class="eq-desc">For the replacement parts and custom ergonomics business — scan broken parts, customer hands/feet, or physical objects and reverse-engineer in Fusion 360.</div>
+        </div>
+        <div class="eq-price">$400–$1,200</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-icon">⚗️</div>
+        <div class="eq-info">
+          <div class="eq-name">Spray Paint Station + Acrylic Paints</div>
+          <div class="eq-desc">Multi-color PLA handles most color needs, but painted-over PLA with primer + acrylic creates premium finishes for figurines, collectibles, and display models.</div>
+        </div>
+        <div class="eq-price">$50–$120</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced equipment -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🏭</span>Advanced / Scale-Up Equipment</div>
+    <div class="grid-3">
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">🌀</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">Tumbler Polisher</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">Automates surface finishing for batches. Gives prints a smooth, near-injection-molded finish.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$150–$350</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">💨</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">Acetone Vapor Smoother</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">For ABS prints — creates a glass-smooth finish via acetone vapor. Use in well-ventilated space.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$50–$150 DIY</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">🔥</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">Heat Insert Press / Soldering Iron</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">Brass threaded inserts dramatically improve the quality and durability of functional printed parts.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$30–$80</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">💻</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">CAD Software</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">Fusion 360 (free for personal/startup), Bambu Studio (free), Blender (free). Invest in Fusion 360 Pro for B2B work.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$0–$545/yr</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">🗄️</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">NAS / Print Queue Server</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">Your Mac mini + Home Assistant background makes you perfectly suited to automate print queue management via Bambu's API.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$0 (use Mac mini)</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:28px;margin-bottom:8px">🏷️</div>
+        <div class="label" style="font-size:13px;font-weight:600;color:var(--text)">Label Printer</div>
+        <div class="sub" style="font-size:12px;margin-top:6px;">Dymo or Rollo thermal label printer for shipping labels. Saves $0.15–$0.40/label vs. inkjet and speeds up order fulfillment.</div>
+        <div class="big yellow" style="font-size:18px;margin-top:8px">$80–$180</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION 7 — ROADMAP
+══════════════════════════════════════════════════════════════════ -->
+<section id="roadmap" class="section">
+  <div class="sec-header">
+    <h2>90-Day Launch Roadmap</h2>
+    <p>A realistic action plan for going from unboxed printer to first paying customers in 90 days.</p>
+  </div>
+
+  <!-- Phase cards -->
+  <div class="grid-3" style="margin-bottom:24px">
+    <div class="card" style="border-color:rgba(16,185,129,0.4)">
+      <div class="card-title"><span class="icon">📦</span><span class="green">Phase 1 (Days 1–30)</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Setup, Calibration & Product Development</p>
+      <ul style="font-size:13px;color:var(--text-muted);list-style:none">
+        <li style="padding:3px 0">✓ Unbox, calibrate, run Bambu test prints</li>
+        <li style="padding:3px 0">✓ Profile all starter filaments in Bambu Studio</li>
+        <li style="padding:3px 0">✓ Design or source 10–15 sellable designs</li>
+        <li style="padding:3px 0">✓ Set up Etsy shop + photography station</li>
+        <li style="padding:3px 0">✓ Register LLC with Colorado SOS ($50)</li>
+        <li style="padding:3px 0">✓ Test dual-nozzle + Track Switch workflows</li>
+        <li style="padding:3px 0">✓ List 10 products on Etsy / MakerWorld</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(0,212,255,0.4)">
+      <div class="card-title"><span class="icon">🚀</span><span class="blue">Phase 2 (Days 31–60)</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">First Revenue & Customer Feedback</p>
+      <ul style="font-size:13px;color:var(--text-muted);list-style:none">
+        <li style="padding:3px 0">✓ First Etsy sales — optimize listings</li>
+        <li style="padding:3px 0">✓ Add 10 more listings based on demand</li>
+        <li style="padding:3px 0">✓ Cold outreach: 5 local repair/appliance shops</li>
+        <li style="padding:3px 0">✓ Cold outreach: 3 local dental offices</li>
+        <li style="padding:3px 0">✓ Colorado outdoor gear sample prints</li>
+        <li style="padding:3px 0">✓ Join Peyton/CO Springs maker groups</li>
+        <li style="padding:3px 0">✓ Post on local Facebook Marketplace</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(124,58,237,0.4)">
+      <div class="card-title"><span class="icon">📈</span><span class="purple">Phase 3 (Days 61–90)</span></div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">Scale, Niche-In & Optimize</p>
+      <ul style="font-size:13px;color:var(--text-muted);list-style:none">
+        <li style="padding:3px 0">✓ Double down on highest-selling products</li>
+        <li style="padding:3px 0">✓ Launch 1 B2B service (parts OR dental)</li>
+        <li style="padding:3px 0">✓ Build Shopify store for brand independence</li>
+        <li style="padding:3px 0">✓ Add 2nd AMS2 Pro for more color variety</li>
+        <li style="padding:3px 0">✓ Automate print queue via Home Assistant</li>
+        <li style="padding:3px 0">✓ Begin STL digital product listings</li>
+        <li style="padding:3px 0">✓ Review margins — drop low performers</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Revenue potential summary -->
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span>First-Year Revenue & Profit Potential Summary</div>
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="big blue">$8K–$15K</div>
+        <div class="label">Year 1 Revenue (Lean Launch)</div>
+        <div class="sub">Etsy focus, 1 printer, part-time</div>
+      </div>
+      <div class="stat-card">
+        <div class="big green">$24K–$48K</div>
+        <div class="label">Year 1 Revenue (Growth)</div>
+        <div class="sub">Etsy + B2B + direct, full-time</div>
+      </div>
+      <div class="stat-card">
+        <div class="big yellow">18–35%</div>
+        <div class="label">Realistic Net Margin</div>
+        <div class="sub">After all costs and fees</div>
+      </div>
+      <div class="stat-card">
+        <div class="big purple">3–6 mo</div>
+        <div class="label">Break-Even Point</div>
+        <div class="sub">Depending on niche and volume</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <strong>Key success factor:</strong> The 3D printing market is projected to reach $37 billion in 2026 and grow 18–24% annually through 2030. The biggest winners specialize — picking one or two high-value niches rather than competing on commodity prints. Your dual-nozzle X2D + Track Switch combo enables product quality that solo FDM competitors cannot replicate.
+  </div>
+
+  <!-- Risk section -->
+  <div class="card">
+    <div class="card-title"><span class="icon">⚠️</span>Risks to Manage</div>
+    <div class="grid-2">
+      <div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Filament Price Volatility <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">PLA prices surged 59% in early 2026. Mitigate by maintaining 2–3 month filament inventory, using Bambu bulk discounts, and pricing with a material cost buffer (never use spot price as COGS baseline).</div>
+        </div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Platform Dependency (Etsy) <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">Etsy algorithm changes can tank visibility. Build a Shopify store by month 3 and collect customer emails from day one. Aim for 30%+ of revenue from your own storefront within 6 months.</div>
+        </div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Failed Print Rate <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">Budget 5–10% waste rate for failed prints, support removal, and test prints when calibrating new materials. The X2D's AI monitoring and LiDAR first-layer detection significantly reduces this vs. competitors.</div>
+        </div>
+      </div>
+      <div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Low-Price Race to Bottom <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">Never compete on price for commodity prints. Your dual-nozzle + multi-color capability justifies a premium. Focus on designs and products that competitors literally cannot produce with their hardware.</div>
+        </div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Intellectual Property Issues <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">Never sell prints of copyrighted characters (Disney, Marvel, etc.) without a license. Stick to original designs, open-license models, or B2B custom work. Design your own signature products from the start.</div>
+        </div>
+        <div class="accordion">
+          <div class="acc-header" onclick="toggleAcc(this)">Maintenance Downtime <span class="acc-arrow">▼</span></div>
+          <div class="acc-body">Maintain a small spare parts kit: extra nozzles ($15–$20 each), PTFE tubes, spring steel beds, and lubricant. The X2D's high build quality reduces maintenance frequency vs. budget printers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Report compiled April 2026 · Based on official Bambu Lab specifications, live market research, and 3D printing business benchmarks.<br>
+  Bambu Lab X2D AMS Combo: $899.99 at Best Buy / Bambu Lab Store · Filament Track Switch: $64.99 · AMS2 Pro (additional): $379
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // Close all in this container
+  const parent = header.closest('.card, .section');
+  parent.querySelectorAll('.acc-header').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// Animate progress bars on tab switch
+function animateBars() {
+  document.querySelectorAll('.progress-fill').forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = w; }, 50);
+  });
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => setTimeout(animateBars, 100));
+});
+
+// Initial animation
+setTimeout(animateBars, 200);
+</script>
+</body>
+</html>
